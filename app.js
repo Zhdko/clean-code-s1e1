@@ -36,16 +36,18 @@ var createNewTaskElement=function(taskString){
     label.className='task__title';
 
     //Each elements, needs appending
+    listItem.className="task"
     checkBox.type="checkbox";
     checkBox.className="task__checkbox";
     editInput.type="text";
-    editInput.className="input";
+    editInput.className="input task__input task__input_disabled";
 
     editButton.innerText="Edit"; //innerText encodes special characters, HTML does not.
     editButton.className="button button_type_edit";
 
     deleteButton.className="button button_type_delete";
     deleteButtonImg.src='./remove.svg';
+    deleteButtonImg.className='remove-icon';
     deleteButton.appendChild(deleteButtonImg);
 
 
@@ -83,7 +85,7 @@ var editTask=function(){
 
     var listItem=this.parentNode;
 
-    var editInput=listItem.querySelector('input[type=text]');
+    var editInput=listItem.querySelector('.task__input');
     var label=listItem.querySelector("label");
     var editBtn=listItem.querySelector(".button_type_edit");
     var containsClass=listItem.classList.contains("task_mode_edit");
@@ -94,9 +96,13 @@ var editTask=function(){
         //label becomes the inputs value.
         label.innerText=editInput.value;
         editBtn.innerText="Edit";
+        editInput.classList.add("task__input_disabled");
+        label.classList.remove("task__title_disabled")
     }else{
         editInput.value=label.innerText;
         editBtn.innerText="Save";
+        editInput.classList.remove("task__input_disabled");
+        label.classList.add("task__title_disabled")
     }
 
     //toggle .editmode on the parent.
@@ -123,6 +129,8 @@ var taskCompleted=function(){
     //Append the task list item to the #completed-tasks
     var listItem=this.parentNode;
     completedTasksHolder.appendChild(listItem);
+    var taskTitle=listItem.querySelector(".task__title");
+    taskTitle.classList.add("task__title_completed")
     bindTaskEvents(listItem, taskIncomplete);
 
 }
@@ -135,6 +143,8 @@ var taskIncomplete=function(){
     //Append the task list item to the #incompleteTasks.
     var listItem=this.parentNode;
     incompleteTaskHolder.appendChild(listItem);
+    var taskTitle=listItem.querySelector(".task__title");
+    taskTitle.classList.remove("task__title_completed")
     bindTaskEvents(listItem,taskCompleted);
 }
 
