@@ -36,7 +36,7 @@
 .task__title {
   width: 56%;
   display: inline-block;
-  flex-grow: 1
+  flex-grow: 1;
 }
 
 .form {
@@ -127,7 +127,7 @@
 }
 
 .input {
-  width: 226px
+  width: 226px;
 }
 
 .remove-icon {
@@ -149,11 +149,11 @@
 /* Edit Task */
 .task__input {
   display: inline-block;
-  width: 224px
+  width: 224px;
 }
 
 .task__input_disabled {
-  display: none
+  display: none;
 }
 
 .task__title_disabled {
