@@ -44,13 +44,13 @@
 }
 
 .tasks-list {
-  margin:0;
+  margin: 0;
   padding: 0px;
 }
 
 .input,
 .button{
-  outline:none;
+  outline: none;
 }
 
 .button {
@@ -148,14 +148,14 @@
 
 /* Edit Task */
 .task__input {
-  display:inline-block;
-  width:224px
+  display: inline-block;
+  width: 224px
 }
 
 .task__input_disabled {
-  display:none
+  display: none
 }
 
 .task__title_disabled {
-  display:none;
+  display: none;
 }
