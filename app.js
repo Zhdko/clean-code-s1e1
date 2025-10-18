@@ -8,10 +8,11 @@
 
 // Event handling, user interaction is what starts the code execution.
 
-var taskInput=document.getElementById("new-task");//Add a new task.
+var taskInput=document.getElementById("new-task-input");//Add a new task.
 var addButton=document.getElementsByTagName("button")[0];//first button
-var incompleteTaskHolder=document.getElementById("incompleteTasks");//ul of #incompleteTasks
+var incompleteTaskHolder=document.getElementById("incomplete-tasks");//ul of #incompleteTasks
 var completedTasksHolder=document.getElementById("completed-tasks");//completed-tasks
+var formAdd=document.querySelector('.form');
 
 
 //New task list item
@@ -21,6 +22,7 @@ var createNewTaskElement=function(taskString){
 
     //input (checkbox)
     var checkBox=document.createElement("input");//checkbx
+    const uniqueID = `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
     //label
     var label=document.createElement("label");//label
     //input (text)
@@ -33,18 +35,24 @@ var createNewTaskElement=function(taskString){
     var deleteButtonImg=document.createElement("img");//delete button image
 
     label.innerText=taskString;
-    label.className='task';
+    label.className='task__title';
+    label.htmlFor=uniqueID;
 
     //Each elements, needs appending
+    listItem.className="task"
     checkBox.type="checkbox";
+    checkBox.id=uniqueID;
+    checkBox.className="task__checkbox";
     editInput.type="text";
-    editInput.className="task";
+    editInput.className="input task__input task__input_disabled";
 
     editButton.innerText="Edit"; //innerText encodes special characters, HTML does not.
-    editButton.className="edit";
+    editButton.className="button button_type_edit";
 
-    deleteButton.className="delete";
+    deleteButton.className="button button_type_delete";
     deleteButtonImg.src='./remove.svg';
+    deleteButtonImg.className='remove-icon';
+    deleteButtonImg.alt='remove task';
     deleteButton.appendChild(deleteButtonImg);
 
 
@@ -59,7 +67,8 @@ var createNewTaskElement=function(taskString){
 
 
 
-var addTask=function(){
+var addTask=function(evn){
+    evn.preventDefault();
     console.log("Add Task...");
     //Create a new list item with the text from the #new-task:
     if (!taskInput.value) return;
@@ -82,10 +91,10 @@ var editTask=function(){
 
     var listItem=this.parentNode;
 
-    var editInput=listItem.querySelector('input[type=text]');
+    var editInput=listItem.querySelector('.task__input');
     var label=listItem.querySelector("label");
-    var editBtn=listItem.querySelector(".edit");
-    var containsClass=listItem.classList.contains("editMode");
+    var editBtn=listItem.querySelector(".button_type_edit");
+    var containsClass=listItem.classList.contains("task_mode_edit");
     //If class of the parent is .editmode
     if(containsClass){
 
@@ -93,13 +102,17 @@ var editTask=function(){
         //label becomes the inputs value.
         label.innerText=editInput.value;
         editBtn.innerText="Edit";
+        editInput.classList.add("task__input_disabled");
+        label.classList.remove("task__title_disabled")
     }else{
         editInput.value=label.innerText;
         editBtn.innerText="Save";
+        editInput.classList.remove("task__input_disabled");
+        label.classList.add("task__title_disabled")
     }
 
     //toggle .editmode on the parent.
-    listItem.classList.toggle("editMode");
+    listItem.classList.toggle("task_mode_edit");
 };
 
 
@@ -122,6 +135,8 @@ var taskCompleted=function(){
     //Append the task list item to the #completed-tasks
     var listItem=this.parentNode;
     completedTasksHolder.appendChild(listItem);
+    var taskTitle=listItem.querySelector(".task__title");
+    taskTitle.classList.add("task__title_completed")
     bindTaskEvents(listItem, taskIncomplete);
 
 }
@@ -134,6 +149,8 @@ var taskIncomplete=function(){
     //Append the task list item to the #incompleteTasks.
     var listItem=this.parentNode;
     incompleteTaskHolder.appendChild(listItem);
+    var taskTitle=listItem.querySelector(".task__title");
+    taskTitle.classList.remove("task__title_completed")
     bindTaskEvents(listItem,taskCompleted);
 }
 
@@ -147,17 +164,16 @@ var ajaxRequest=function(){
 
 
 //Set the click handler to the addTask function.
-addButton.onclick=addTask;
-addButton.addEventListener("click",addTask);
-addButton.addEventListener("click",ajaxRequest);
+formAdd.addEventListener("click",(e) => addTask(e));
+formAdd.addEventListener("click",ajaxRequest);
 
 
 var bindTaskEvents=function(taskListItem,checkBoxEventHandler){
     console.log("bind list item events");
 //select ListItems children
     var checkBox=taskListItem.querySelector("input[type=checkbox]");
-    var editButton=taskListItem.querySelector("button.edit");
-    var deleteButton=taskListItem.querySelector("button.delete");
+    var editButton=taskListItem.querySelector(".button_type_edit");
+    var deleteButton=taskListItem.querySelector(".button_type_delete");
 
 
     //Bind editTask to edit button.
