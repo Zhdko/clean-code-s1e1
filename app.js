@@ -12,6 +12,7 @@ var taskInput=document.getElementById("new-task-input");//Add a new task.
 var addButton=document.getElementsByTagName("button")[0];//first button
 var incompleteTaskHolder=document.getElementById("incomplete-tasks");//ul of #incompleteTasks
 var completedTasksHolder=document.getElementById("completed-tasks");//completed-tasks
+var formAdd=document.querySelector('.form');
 
 
 //New task list item
@@ -21,6 +22,7 @@ var createNewTaskElement=function(taskString){
 
     //input (checkbox)
     var checkBox=document.createElement("input");//checkbx
+    const uniqueID = `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
     //label
     var label=document.createElement("label");//label
     //input (text)
@@ -34,10 +36,12 @@ var createNewTaskElement=function(taskString){
 
     label.innerText=taskString;
     label.className='task__title';
+    label.htmlFor=uniqueID;
 
     //Each elements, needs appending
     listItem.className="task"
     checkBox.type="checkbox";
+    checkBox.id=uniqueID;
     checkBox.className="task__checkbox";
     editInput.type="text";
     editInput.className="input task__input task__input_disabled";
@@ -62,7 +66,8 @@ var createNewTaskElement=function(taskString){
 
 
 
-var addTask=function(){
+var addTask=function(evn){
+    evn.preventDefault();
     console.log("Add Task...");
     //Create a new list item with the text from the #new-task:
     if (!taskInput.value) return;
@@ -158,9 +163,8 @@ var ajaxRequest=function(){
 
 
 //Set the click handler to the addTask function.
-addButton.onclick=addTask;
-addButton.addEventListener("click",addTask);
-addButton.addEventListener("click",ajaxRequest);
+formAdd.addEventListener("click",(e) => addTask(e));
+formAdd.addEventListener("click",ajaxRequest);
 
 
 var bindTaskEvents=function(taskListItem,checkBoxEventHandler){

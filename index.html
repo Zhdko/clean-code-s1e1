@@ -8,52 +8,56 @@
     <link rel="stylesheet" href="style.css" media="screen" charset="utf-8">
   </head>
   <body class="page">
-    <div class="header">
+    <header class="header">
       <img class="header__image" src="./eisenhower-matrix.jpg">
       <a class="header__link" href="https://goal-life.com/page/method/matrix-eisenhower">Want more details?</a>
-    </div>
-    <div class="main">
-      <p class="section add-item">
+    </header>
+    <main class="main">
+      <section class="section add-item">
         <label class="title add-item__title" for="new-task-input">Add Item</label>
-        <div class="form">
-          <input id="new-task-input" class="input add-item__input" type="text">
-          <button class="button button_type_add">Add</button>
-        </div>
-      </p>
-      <h3 class="title">Todo</h3>
-      <ul class="tasks-list" id="incomplete-tasks">
-        <li class="task">
-          <input class="task__checkbox" type="checkbox">
-          <label class="task__title">Pay Bills</label>
-          <input class="input task__input task__input_disabled" type="text">
-          <button class="button button_type_edit">Edit</button>
-          <button class="button button_type_delete">
-            <img class="remove-icon" src="./remove.svg">
-          </button>
-        </li>
-        <li class="task task_mode_edit">
-          <input class="task__checkbox" type="checkbox">
-          <label class="task__title task__title_disabled">Go Shopping</label>
-          <input class="input task__input" type="text" value="Go Shopping">
-          <button class="button button_type_edit">Save</button>
-          <button class="button button_type_delete">
-            <img class="remove-icon" src="./remove.svg">
-          </button>
-        </li>
-      </ul>
-      <h3 class="title">Completed</h3>
-      <ul class="tasks-list" id="completed-tasks">
-        <li class="task">
-          <input class="task__checkbox" type="checkbox" checked>
-          <label class="task__title task__title_completed">See the Doctor</label>
-          <input class="input task__input task__input_disabled" type="text">
-          <button class="button button_type_edit">Edit</button>
-          <button class="button button_type_delete">
-            <img class="remove-icon" src="./remove.svg">
-          </button>
-        </li>
-      </ul>
-    </div>
+        <form class="form">
+          <input class="input add-item__input" type="text" id="new-task-input" required>
+          <button class="button button_type_add" type="submit">Add</button>
+        </form>
+      </section>
+      <section class="section">
+        <h3 class="title">Todo</h3>
+        <ul class="tasks-list" id="incomplete-tasks">
+          <li class="task">
+            <input class="task__checkbox" type="checkbox" id="id-3">
+            <label class="task__title" for="id-3">Pay Bills</label>
+            <input class="input task__input task__input_disabled" type="text">
+            <button class="button button_type_edit">Edit</button>
+            <button class="button button_type_delete">
+              <img class="remove-icon" src="./remove.svg">
+            </button>
+          </li>
+          <li class="task task_mode_edit">
+            <input class="task__checkbox" type="checkbox" id="id-1">
+            <label class="task__title task__title_disabled" for="id-1">Go Shopping</label>
+            <input class="input task__input" type="text" value="Go Shopping">
+            <button class="button button_type_edit">Save</button>
+            <button class="button button_type_delete">
+              <img class="remove-icon" src="./remove.svg">
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="section">
+        <h3 class="title">Completed</h3>
+        <ul class="tasks-list" id="completed-tasks">
+          <li class="task">
+            <input class="task__checkbox" type="checkbox" id="id-2" checked>
+            <label class="task__title task__title_completed" for="id-2">See the Doctor</label>
+            <input class="input task__input task__input_disabled" type="text">
+            <button class="button button_type_edit">Edit</button>
+            <button class="button button_type_delete">
+              <img class="remove-icon" src="./remove.svg">
+            </button>
+          </li>
+        </ul>
+      </section>
+    </main>
     <script src="app.js"></script>
   </body>
 </html>
