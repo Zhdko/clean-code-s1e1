@@ -152,10 +152,7 @@
   width: 224px;
 }
 
-.task__input_disabled {
-  display: none;
-}
-
+.task__input_disabled,
 .task__title_disabled {
   display: none;
 }
